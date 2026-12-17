@@ -37,3 +37,11 @@ INNER JOIN ventas ve ON ve.empleado_id = e.id
 WHERE d.nombre = 'Ventas' AND ve.fecha_venta >= '2024-06-01'
 GROUP BY e.id, e.nombre, e.apellido, e.cargo, d.nombre
 ORDER BY SUM(ve.comision) DESC;
+
+-- Consulta 6: servicios por empleado
+SELECT s.id, s.tipo_servicio, s.descripcion, s.fecha_servicio, s.costo_total, v.marca, v.modelo, v.anio, v.estado
+FROM servicios s
+INNER JOIN vehiculos v ON v.id = s.vehiculo_id
+INNER JOIN empleados e ON e.id = s.empleado_id
+WHERE s.empleado_id = 5
+ORDER BY s.fecha_servicio DESC;
