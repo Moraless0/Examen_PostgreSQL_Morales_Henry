@@ -45,3 +45,9 @@ INNER JOIN vehiculos v ON v.id = s.vehiculo_id
 INNER JOIN empleados e ON e.id = s.empleado_id
 WHERE s.empleado_id = 5
 ORDER BY s.fecha_servicio DESC;
+
+-- Consulta 7: clientes potenciales
+SELECT cp.id, cp.nombre, cp.apellido, cp.email, cp.telefono, cp.estado, cp.fecha_contacto, v.marca, v.modelo, v.anio, v.precio, v.estado
+FROM clientes_potenciales cp
+LEFT JOIN vehiculos v ON v.id = cp.vehiculo_interes_id
+ORDER BY cp.fecha_contacto DESC;
