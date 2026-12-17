@@ -83,3 +83,12 @@ CREATE TABLE servicios(
     fecha_servicio DATE NOT NULL DEFAULT CURRENT_DATE,
     costo_total NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK(costo_total >= 0)
 );
+
+CREATE TABLE servicio_piezas(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    servicio_id BIGINT NOT NULL REFERENCES servicios(id) ON DELETE CASCADE,
+    pieza_id BIGINT NOT NULL REFERENCES piezas(id),
+    cantidad INT CHECK(cantidad > 0),
+    precio_unitario NUMERIC(12,2) CHECK(precio_unitario >= 0),
+    UNIQUE(servicio_id, pieza_id)
+);
