@@ -11,3 +11,11 @@ INNER JOIN clientes c ON c.id = ve.cliente_id
 INNER JOIN vehiculos v ON v.id = ve.vehiculo_id
 WHERE ve.fecha_venta >= '2024-06-01'
 ORDER BY ve.fecha_venta DESC;
+
+-- Consulta 3: historial de servicios por vehiculo
+SELECT s.id, s.tipo_servicio, s.descripcion, s.fecha_servicio, s.costo_total, e.nombre, e.apellido, e.cargo, v.marca, v.modelo
+FROM servicios s
+INNER JOIN vehiculos v ON v.id = s.vehiculo_id
+INNER JOIN empleados e ON e.id = s.empleado_id
+WHERE s.vehiculo_id = 1
+ORDER BY s.fecha_servicio DESC;
