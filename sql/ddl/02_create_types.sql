@@ -5,7 +5,7 @@ CREATE TYPE departamento AS ENUM (
 
 CREATE TYPE estado_vehiculo AS ENUM (
     'nuevo',
-    'ssado'
+    'usado'
 );
 
 CREATE TYPE tipo_servicio AS ENUM (
