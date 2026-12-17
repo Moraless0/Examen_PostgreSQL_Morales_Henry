@@ -57,3 +57,11 @@ CREATE TABLE clientes_potenciales(
     fecha_contacto DATE NOT NULL DEFAULT CURRENT_DATE,
     estado estado_seguimiento NOT NULL DEFAULT 'interesado'
 );
+
+CREATE TABLE proveedores(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre VARCHAR(150) NOT NULL UNIQUE,
+    contacto VARCHAR(150),
+    telefono VARCHAR(30),
+    email VARCHAR(150)
+);
