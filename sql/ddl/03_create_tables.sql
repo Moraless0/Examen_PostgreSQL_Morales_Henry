@@ -73,3 +73,13 @@ CREATE TABLE piezas(
     precio_unitario NUMERIC(12,2) CHECK(precio_unitario >= 0),
     proveedor_id BIGINT NOT NULL REFERENCES proveedores(id)
 );
+
+CREATE TABLE servicios(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    vehiculo_id BIGINT NOT NULL REFERENCES vehiculos(id),
+    empleado_id BIGINT NOT NULL REFERENCES empleados(id),
+    tipo_servicio tipo_servicio NOT NULL,
+    descripcion TEXT,
+    fecha_servicio DATE NOT NULL DEFAULT CURRENT_DATE,
+    costo_total NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK(costo_total >= 0)
+);
