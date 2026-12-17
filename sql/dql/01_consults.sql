@@ -68,3 +68,11 @@ INNER JOIN vehiculos v ON v.id = ve.vehiculo_id
 INNER JOIN empleados e ON e.id = ve.empleado_id
 WHERE ve.precio_venta BETWEEN 20000 AND 35000
 ORDER BY ve.precio_venta DESC;
+
+-- Consulta 10: clientes con multiples compras
+SELECT c.id, c.nombre, c.apellido, c.email, COUNT(ve.id), SUM(ve.precio_venta), MAX(ve.fecha_venta)
+FROM clientes c
+INNER JOIN ventas ve ON ve.cliente_id = c.id
+GROUP BY c.id, c.nombre, c.apellido, c.email
+HAVING COUNT(ve.id) > 1
+ORDER BY COUNT(ve.id) DESC;
