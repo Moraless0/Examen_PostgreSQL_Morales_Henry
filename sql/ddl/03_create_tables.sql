@@ -33,3 +33,16 @@ CREATE TABLE clientes(
     telefono VARCHAR(30),
     fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE
 );
+
+CREATE TABLE vehiculos(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(80) NOT NULL,
+    anio SMALLINT CHECK(anio BETWEEN 1950 AND EXTRACT(YEAR FROM CURRENT_DATE)),
+    precio NUMERIC(14,2) NOT NULL CHECK(precio >= 0),
+    estado estado_vehiculo NOT NULL,
+    disponible BOOLEAN NOT NULL DEFAULT TRUE,
+    vin VARCHAR(17) UNIQUE,
+    color VARCHAR(30),
+    kilometraje INT CHECK(kilometraje >= 0)
+);
