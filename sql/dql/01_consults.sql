@@ -59,3 +59,12 @@ INNER JOIN departamentos d ON d.id = e.departamento_id
 LEFT JOIN horarios_trabajo h ON h.empleado_id = e.id
 WHERE d.nombre = 'Servicio'
 ORDER BY e.apellido, h.dia_semana;
+
+-- Consulta 9: vehiculos vendidos en rango de precios
+SELECT ve.id, ve.fecha_venta, c.nombre, c.apellido, e.nombre, e.apellido, v.marca, v.modelo, v.anio, ve.precio_venta, ve.comision
+FROM ventas ve
+INNER JOIN clientes c ON c.id = ve.cliente_id
+INNER JOIN vehiculos v ON v.id = ve.vehiculo_id
+INNER JOIN empleados e ON e.id = ve.empleado_id
+WHERE ve.precio_venta BETWEEN 20000 AND 35000
+ORDER BY ve.precio_venta DESC;
