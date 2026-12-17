@@ -92,3 +92,13 @@ CREATE TABLE servicio_piezas(
     precio_unitario NUMERIC(12,2) CHECK(precio_unitario >= 0),
     UNIQUE(servicio_id, pieza_id)
 );
+
+CREATE TABLE ventas(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    cliente_id BIGINT NOT NULL REFERENCES clientes(id),
+    vehiculo_id BIGINT NOT NULL REFERENCES vehiculos(id),
+    empleado_id BIGINT NOT NULL REFERENCES empleados(id),
+    fecha_venta DATE NOT NULL DEFAULT CURRENT_DATE,
+    precio_venta NUMERIC(14,2) NOT NULL CHECK(precio_venta >= 0),
+    comision NUMERIC(14,2) NOT NULL DEFAULT 0 CHECK(comision >= 0)
+);
