@@ -15,3 +15,12 @@ CREATE TABLE empleados(
     salario NUMERIC(12,2) CHECK(salario >= 0),
     departamento_id BIGINT NOT NULL REFERENCES departamentos(id)
 );
+
+CREATE TABLE horarios_trabajo(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    empleado_id BIGINT NOT NULL REFERENCES empleados(id) ON DELETE CASCADE,
+    dia_semana dia_semana NOT NULL,
+    hora_entrada TIME NOT NULL,
+    hora_salida TIME NOT NULL,
+    UNIQUE(empleado_id, dia_semana)
+);
