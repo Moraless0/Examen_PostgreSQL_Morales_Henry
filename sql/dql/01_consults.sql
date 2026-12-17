@@ -28,3 +28,12 @@ INNER JOIN servicio_piezas sp ON sp.pieza_id = pi.id
 INNER JOIN servicios s ON s.id = sp.servicio_id
 GROUP BY p.id, p.nombre, p.contacto, p.telefono, p.email, pi.nombre
 ORDER BY p.nombre;
+
+-- Consulta 5: comisiones del personal de ventas
+SELECT e.id, e.nombre, e.apellido, e.cargo, d.nombre, COUNT(ve.id), SUM(ve.precio_venta), SUM(ve.comision)
+FROM empleados e
+INNER JOIN departamentos d ON d.id = e.departamento_id
+INNER JOIN ventas ve ON ve.empleado_id = e.id
+WHERE d.nombre = 'Ventas' AND ve.fecha_venta >= '2024-06-01'
+GROUP BY e.id, e.nombre, e.apellido, e.cargo, d.nombre
+ORDER BY SUM(ve.comision) DESC;
