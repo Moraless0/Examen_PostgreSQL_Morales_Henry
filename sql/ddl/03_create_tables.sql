@@ -46,3 +46,14 @@ CREATE TABLE vehiculos(
     color VARCHAR(30),
     kilometraje INT CHECK(kilometraje >= 0)
 );
+
+CREATE TABLE clientes_potenciales(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    email VARCHAR(150),
+    telefono VARCHAR(30),
+    vehiculo_interes_id BIGINT REFERENCES vehiculos(id),
+    fecha_contacto DATE NOT NULL DEFAULT CURRENT_DATE,
+    estado estado_seguimiento NOT NULL DEFAULT 'interesado'
+);
