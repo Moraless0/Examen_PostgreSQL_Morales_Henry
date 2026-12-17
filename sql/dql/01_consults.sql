@@ -19,3 +19,12 @@ INNER JOIN vehiculos v ON v.id = s.vehiculo_id
 INNER JOIN empleados e ON e.id = s.empleado_id
 WHERE s.vehiculo_id = 1
 ORDER BY s.fecha_servicio DESC;
+
+-- Consulta 4: proveedores de piezas usadas en servicios
+SELECT p.id, p.nombre, p.contacto, p.telefono, p.email, pi.nombre, COUNT(DISTINCT s.id)
+FROM proveedores p
+INNER JOIN piezas pi ON pi.proveedor_id = p.id
+INNER JOIN servicio_piezas sp ON sp.pieza_id = pi.id
+INNER JOIN servicios s ON s.id = sp.servicio_id
+GROUP BY p.id, p.nombre, p.contacto, p.telefono, p.email, pi.nombre
+ORDER BY p.nombre;
