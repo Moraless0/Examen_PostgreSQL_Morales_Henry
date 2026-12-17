@@ -23,3 +23,13 @@ CREATE TYPE estado_seguimiento AS ENUM (
     'convertido',
     'descartado'
 );
+
+CREATE TYPE dia_semana AS ENUM (
+    'Lunes',
+    'Martes',
+    'Miércoles',
+    'Jueves',
+    'Viernes',
+    'Sábado',
+    'Domingo'
+);
