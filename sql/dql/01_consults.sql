@@ -51,3 +51,11 @@ SELECT cp.id, cp.nombre, cp.apellido, cp.email, cp.telefono, cp.estado, cp.fecha
 FROM clientes_potenciales cp
 LEFT JOIN vehiculos v ON v.id = cp.vehiculo_interes_id
 ORDER BY cp.fecha_contacto DESC;
+
+-- Consulta 8: empleados del departamento de servicio
+SELECT e.id, e.nombre, e.apellido, e.cargo, e.fecha_contratacion, e.salario, h.dia_semana, h.hora_entrada, h.hora_salida
+FROM empleados e
+INNER JOIN departamentos d ON d.id = e.departamento_id
+LEFT JOIN horarios_trabajo h ON h.empleado_id = e.id
+WHERE d.nombre = 'Servicio'
+ORDER BY e.apellido, h.dia_semana;
