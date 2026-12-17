@@ -65,3 +65,11 @@ CREATE TABLE proveedores(
     telefono VARCHAR(30),
     email VARCHAR(150)
 );
+
+CREATE TABLE piezas(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT,
+    precio_unitario NUMERIC(12,2) CHECK(precio_unitario >= 0),
+    proveedor_id BIGINT NOT NULL REFERENCES proveedores(id)
+);
