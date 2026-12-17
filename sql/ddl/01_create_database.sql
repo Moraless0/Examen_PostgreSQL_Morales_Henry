@@ -1,0 +1,1 @@
+CREATE DATABASE exotic_cars_db;
