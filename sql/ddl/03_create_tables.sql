@@ -24,3 +24,12 @@ CREATE TABLE horarios_trabajo(
     hora_salida TIME NOT NULL,
     UNIQUE(empleado_id, dia_semana)
 );
+
+CREATE TABLE clientes(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    email VARCHAR(150),
+    telefono VARCHAR(30),
+    fecha_registro DATE NOT NULL DEFAULT CURRENT_DATE
+);
