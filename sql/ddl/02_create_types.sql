@@ -7,3 +7,19 @@ CREATE TYPE estado_vehiculo AS ENUM (
     'nuevo',
     'ssado'
 );
+
+CREATE TYPE tipo_servicio AS ENUM (
+    'mantenimiento',
+    'reparacion',
+    'diagnostico',
+    'lavado',
+    'otro'
+);
+
+CREATE TYPE estado_seguimiento AS ENUM (
+    'interesado',
+    'contactado',
+    'negociando',
+    'convertido',
+    'descartado'
+);
